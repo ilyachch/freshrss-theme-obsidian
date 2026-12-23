@@ -339,6 +339,8 @@ input:focus, textarea:focus, select:focus { box-shadow: none; }
 .content hr { background: var(--obs-border); box-shadow: none; }
 .content .text img, .content .text video { max-width: 100%; filter: none; }
 #bigMarkAsRead, #bigMarkAsRead:hover { background-image: none; box-shadow: none; }
+#bigMarkAsRead.big { margin: 1rem 0 0 0; padding: 1rem 0 1rem 0;}
+.stream-footer { margin: 0; }
 @media (max-width: 840px) {
     #stream.normal > .flux > .flux_header { padding: .4rem .3rem; }
     .content header h1 { font-size: 1.35rem; }
