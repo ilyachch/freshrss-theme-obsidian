@@ -1,0 +1,1 @@
+# freshrss-theme-obsidian
