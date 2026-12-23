@@ -1,0 +1,13 @@
+{
+  "name": "Obsidian",
+  "author": "Chichak",
+  "description": "Flat, near-black theme with muted sage accents and calm typography.",
+  "version": "1.2.0",
+  "files": [
+    "_frss.css",
+    "../Origine/origine.css",
+    "../Dark/dark.css",
+    "obsidian.css"
+  ],
+  "theme-color": "#0d0d0d"
+}

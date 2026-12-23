@@ -1,0 +1,6 @@
+/dist/
+__pycache__/
+*.py[cod]
+/.venv/
+/tests/desktop.png
+/tests/reading.png

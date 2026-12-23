@@ -1,0 +1,668 @@
+@charset "UTF-8";
+
+/* Obsidian — inherits the native FreshRSS Dark/Origine layout and behavior. */
+:root {
+    color-scheme: dark;
+    --obs-bg: #101010;
+    --obs-width-thin: 720px;
+    --obs-width-medium: 850px;
+    --obs-width-large: 1100px;
+    --obs-sidebar: #0d0d0d;
+    --obs-surface: #171717;
+    --obs-hover: #191919;
+    --obs-selected: #202421;
+    --obs-border: #292929;
+    --obs-text: #e1e1e1;
+    --obs-secondary: #a0a0a0;
+    --obs-muted: #858585;
+    --obs-accent: #a5c3ae;
+    --obs-gold: #d9bf85;
+    --obs-danger: #e29696;
+    --width-aside: 252px;
+    --frss-padding-top-bottom: .42rem;
+    --frss-padding-flux-items: .5rem;
+    --frss-font-color-dark: var(--obs-text);
+    --frss-font-color-grey-dark: var(--obs-secondary);
+    --frss-font-color-grey-light: var(--obs-muted);
+    --frss-font-color-light: var(--obs-text);
+    --frss-font-color-disabled: #797979;
+    --frss-font-color-error: var(--obs-danger);
+    --frss-background-color: var(--obs-bg);
+    --frss-background-color-transparent: #101010dd;
+    --frss-background-color-middle: var(--obs-surface);
+    --frss-background-color-dark: #262626;
+    --frss-border-color: var(--obs-border);
+    --frss-border-color-error: var(--obs-danger);
+    --frss-switch-accent-color: var(--obs-accent);
+    --frss-scrollbar-handle: #383838;
+    --frss-scrollbar-handle-hover: #575757;
+    --frss-scrollbar-track: transparent;
+    --frss-scrollbar-track-hover: transparent;
+    --frss-noThumbnailImage-background-color: #222;
+    --background-color-light: var(--obs-bg);
+    --background-color-light-gradient1: var(--obs-surface);
+    --background-color-light-gradient2: var(--obs-surface);
+    --background-color-light-shadowed: var(--obs-surface);
+    --background-color-light-shadowed-transparent: #171717e8;
+    --background-color-grey: var(--obs-sidebar);
+    --background-color-hover: var(--obs-hover);
+    --background-color-flux-hover: var(--obs-hover);
+    --unread-article-background-color: var(--obs-bg);
+    --unread-article-background-color-hover: var(--obs-hover);
+    --favorite-article-background-color: var(--obs-bg);
+    --favorite-article-background-color-hover: var(--obs-hover);
+    --unread-article-border-color: transparent;
+    --favorite-article-border-color: transparent;
+    --contrast-background-color: #28382f;
+    --contrast-background-color-gradient: #28382f;
+    --contrast-background-color-hover: #35473c;
+    --contrast-background-color-active: var(--obs-selected);
+    --contrast-background-font-color: var(--obs-accent);
+    --contrast-border-color: #43584a;
+    --contrast-border-color-active: var(--obs-accent);
+    --font-color: var(--obs-text);
+    --font-color-grey: var(--obs-secondary);
+    --font-color-light-shadowed: var(--obs-muted);
+    --font-color-light: var(--obs-text);
+    --font-color-link: var(--obs-accent);
+    --font-color-link-hover: #d3e4d7;
+    --border-color: var(--obs-border);
+    --border-color-shadow-side: var(--obs-border);
+    --box-shadow-color: transparent;
+    --box-shadow-color-inset: transparent;
+    --text-shadow-color: transparent;
+    --text-shadow-color-dark: transparent;
+    --form-element-font-color-focus: var(--obs-text);
+    --form-element-border-color-focus: var(--obs-accent);
+    --form-element-focus-box-shadow-color-inset: transparent;
+    --dark-border-color: var(--obs-border);
+    --dark-border-color0: var(--obs-border);
+    --dark-border-color2: var(--obs-border);
+    --dark-border-color3: var(--obs-border);
+    --dark-border-color4: #424242;
+    --dark-border-color6: #424242;
+    --dark-border-color8: #484848;
+    --dark-background-color-blue: var(--obs-selected);
+    --dark-background-color1: var(--obs-sidebar);
+    --dark-background-color16: var(--obs-surface);
+    --dark-background-color2: var(--obs-surface);
+    --dark-background-color3: #222;
+    --dark-favicon-background-color: transparent;
+    --dark-background-color-button-hover-gradient1: var(--obs-hover);
+    --dark-background-color-button-hover-gradient2: var(--obs-hover);
+    --dark-form-element-box-shadow-inset: transparent;
+    --dark-font-color4: #747474;
+    --dark-font-color6: var(--obs-muted);
+    --dark-font-color8: var(--obs-secondary);
+    --dark-font-color9: var(--obs-secondary);
+    --dark-font-colorA: var(--obs-text);
+    --empty-feed-color: var(--obs-gold);
+    --error-feed-color: var(--obs-danger);
+    --alert-info-background-color: #192321;
+    --alert-info-font-color: #b7d3c8;
+    --alert-info-border-color: #394e45;
+    --alert-warn-font-color: var(--obs-gold);
+    --alert-success-font-color: var(--obs-accent);
+    --alert-error-font-color: var(--obs-danger);
+}
+
+html, body {
+    background: var(--obs-bg);
+    color: var(--obs-text);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", "Cantarell", sans-serif;
+    font-size: 15px;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--obs-accent);
+    outline-offset: 2px;
+}
+
+/* Dark theme dims all images by default. Keep article media unmodified. */
+body img, body video, p.help .icon, .icon { filter: none; }
+body .icon, p.help .icon { filter: brightness(1.5); }
+body .icon:hover { filter: brightness(1.9); }
+img.favicon { background: transparent; border-radius: 3px; }
+
+/* Shared controls */
+input, textarea, select {
+    background: var(--obs-surface);
+    color: var(--obs-text);
+    border-color: var(--obs-border);
+    border-radius: 4px;
+    box-shadow: none;
+    accent-color: var(--obs-accent);
+}
+input::placeholder, textarea::placeholder { color: var(--obs-muted); }
+input:focus, textarea:focus, select:focus { box-shadow: none; }
+.btn, .btn:hover, .btn:active {
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--obs-secondary);
+    border-color: #363636;
+}
+.btn { background-color: var(--obs-surface); border-radius: 4px; }
+.btn:hover { background-color: #232323; color: var(--obs-text); }
+.btn.active, .dropdown-target:target ~ .btn.dropdown-toggle {
+    background: var(--obs-selected);
+    color: var(--obs-accent);
+    border-color: #43584a;
+}
+.btn-important, .btn-important:hover { background: #26342b; color: #d8e6db; border-color: #405649; }
+.btn-attention, .btn-attention:hover { background: #3a2020; border-color: #5c3030; color: #f0b5b5; }
+.dropdown-menu, .box, #panel, #slider, .notification { box-shadow: none; border-color: var(--obs-border); }
+.dropdown-menu { background: #1b1b1b; border-color: #393939; border-radius: 4px; }
+.dropdown-menu .item > a:hover, .dropdown-menu .item > a:focus,
+.dropdown-menu .item button:hover:not([disabled]) { color: var(--obs-text); background: var(--obs-selected); }
+
+/* App chrome */
+.header, .nav_menu, #nav_entries { background: var(--obs-sidebar); }
+.header > .item {
+    box-shadow: none;
+    border-bottom: 1px solid var(--obs-border);
+}
+.header > .item.title .logo { filter: grayscale(1) brightness(1.15); }
+.header > .item.search input { max-width: 100%; width: min(440px, 100%); }
+.nav_menu { border-bottom-color: var(--obs-border); }
+.nav_menu .btn { border-color: transparent; background: transparent; }
+.nav_menu .btn:hover { background: var(--obs-hover); }
+.nav_menu .btn.active { background: var(--obs-selected); border-color: #394a3e; }
+.nav_menu .read_all.btn { border-color: #363636; }
+
+/* Sidebar and folder tree */
+.aside, .aside.aside_feed { background: var(--obs-sidebar); border-right-color: var(--obs-border); }
+.aside.aside_feed .tree { margin-top: 1rem; }
+.tree-folder-title, .tree-folder-items { background: transparent; border-color: transparent; }
+.tree-folder-title { font-size: .9rem; }
+.tree-folder-title .title, .nav-list .item a, .tree-folder-items > .item > a { color: var(--obs-secondary); }
+.tree-folder-items > .item { font-size: .85rem; }
+.tree-folder-title:hover, .tree-folder-items .item:hover { background: var(--obs-hover); }
+.tree-folder.active .tree-folder-title, .tree-folder-items > .item.active,
+.nav-list .item.active {
+    background: var(--obs-selected);
+    box-shadow: inset 2px 0 var(--obs-accent);
+}
+.tree-folder.active .tree-folder-title .title, .tree-folder-items > .item.active > a,
+.nav-list .item.active a, .nav-list .item.active .as-link { color: var(--obs-accent); }
+.aside .category .tree-folder-title .title:not([data-unread="0"])::after,
+.aside .feed .item-title:not([data-unread="0"])::after,
+.aside.aside_feed .category.active .title:not([data-unread="0"])::after,
+.aside.aside_feed .feed.active .item-title:not([data-unread="0"])::after {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--obs-muted);
+    font-size: .75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+.aside.aside_feed .feed.active .item-title:not([data-unread="0"])::after { color: var(--obs-accent); }
+.nav-list .nav-header { background: transparent; color: var(--obs-muted); letter-spacing: .04em; font-size: .78rem; }
+
+/* Main stream */
+.transition {
+    background: var(--obs-sidebar);
+    color: var(--obs-muted);
+    border-block: 1px solid var(--obs-border);
+    font-size: .75rem;
+    font-weight: 550;
+    letter-spacing: .04em;
+    padding-inline: 1.4rem;
+    line-height: 2.7;
+}
+.transition .name { color: var(--obs-muted); opacity: 1; font-style: normal; font-size: .85rem; text-shadow: none; }
+#stream.normal > .flux {
+    background: var(--obs-bg);
+    border-left: 2px solid transparent;
+    border-bottom: 1px solid var(--obs-border);
+}
+#stream.normal > .flux.current, #stream.normal > .flux.active {
+    background: #171917;
+    border-left: 2px solid var(--obs-accent);
+}
+#stream.normal > .flux > .flux_header {
+    box-sizing: border-box;
+    background: transparent;
+    border-top: 0;
+    margin-left: 0;
+    padding: .65rem 1rem;
+    min-height: 3rem;
+}
+#stream.normal > .flux > .flux_header:hover { background: var(--obs-hover); }
+#stream.normal > .flux.current > .flux_header, #stream.normal > .flux.active > .flux_header { background: #171917; }
+#stream .flux .flux_header .item .title {
+    font-size: .98rem;
+    font-weight: 400;
+    color: #919191;
+    background: none;
+    line-height: 1.45;
+}
+#stream .flux.not_read .flux_header .item .title,
+#stream .flux.current .flux_header .item .title { color: var(--obs-text); font-weight: 600; }
+#stream .flux .flux_header .item .summary { color: var(--obs-secondary); font-size: .85rem; line-height: 1.5; margin-bottom: 0; }
+#stream .flux .flux_header .item.website a { color: var(--obs-secondary); font-size: .78rem; }
+#stream .flux .flux_header .item .date { color: var(--obs-muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+#stream .flux .flux_header .item .title .author { color: var(--obs-muted); font-size: .78rem; font-weight: 400; }
+#stream .flux .flux_header .thumbnail img { border-radius: 3px; background: var(--obs-surface); }
+#stream .flux.favorite .bookmark .icon { filter: brightness(1.25) saturate(.75); }
+@media (hover: hover) and (pointer: fine) {
+    #stream .flux_header > .manage, #stream .flux_header > .share,
+    #stream .flux_header > .labels, #stream .flux_header > .link { opacity: .82; }
+    #stream .flux_header:hover > .item, #stream .flux_header:focus-within > .item,
+    #stream .flux.current .flux_header > .item, #stream .flux.favorite .flux_header > .manage:has(.bookmark),
+    #stream .flux_header > .item:has(.dropdown-target:target) { opacity: 1; }
+}
+
+/* Two rows, using actual FreshRSS entry-header elements.
+   Mobile and older narrow layouts keep the native arrangement. */
+@media (min-width: 841px) {
+    .header > .item.title { width: var(--width-aside); }
+}
+@container main (min-width: 620px) {
+    #stream.normal > .flux > .flux_header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) repeat(5, auto);
+        align-items: center;
+        column-gap: .15rem;
+        row-gap: .18rem;
+        list-style: none;
+    }
+    #stream.normal > .flux > .flux_header > .website {
+        grid-column: 1;
+        grid-row: 1;
+        width: auto;
+        min-width: 0;
+    }
+    #stream.normal > .flux > .flux_header > .website > a { padding: .05rem 0; }
+    #stream.normal > .flux.not_read > .flux_header > .website > a::before {
+        content: "";
+        vertical-align: middle;
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-inline-end: .5rem;
+        border-radius: 50%;
+        background: var(--obs-accent);
+    }
+    #stream.normal > .flux > .flux_header > .manage:has(.read) { grid-column: 2; grid-row: 1; }
+    #stream.normal > .flux > .flux_header > .manage:has(.bookmark) { grid-column: 3; grid-row: 1; }
+    #stream.normal > .flux > .flux_header > .labels { grid-column: 4; grid-row: 1; }
+    #stream.normal > .flux > .flux_header > .share { grid-column: 5; grid-row: 1; }
+    #stream.normal > .flux > .flux_header > .link { grid-column: 6; grid-row: 1; }
+    #stream.normal > .flux > .flux_header > .manage,
+    #stream.normal > .flux > .flux_header > .labels,
+    #stream.normal > .flux > .flux_header > .share,
+    #stream.normal > .flux > .flux_header > .link { width: auto; }
+    #stream.normal > .flux > .flux_header > .manage .item-element,
+    #stream.normal > .flux > .flux_header > .labels .dropdown-toggle,
+    #stream.normal > .flux > .flux_header > .share .dropdown-toggle,
+    #stream.normal > .flux > .flux_header > .link .item-element { padding: 0; }
+    #stream.normal > .flux > .flux_header > .titleAuthorSummaryDate { grid-column: 1 / -1; grid-row: 2; }
+    #stream.normal > .flux > .flux_header > .titleAuthorSummaryDate > .title {
+        white-space: normal;
+        padding: .1rem 0;
+        overflow-wrap: anywhere;
+    }
+    #stream.normal > .flux > .flux_header > .titleAuthorSummaryDate > .date { padding: .15rem 0; }
+    /* A thumbnail occupies the first column of the second row, when enabled. */
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) {
+        grid-template-columns: auto minmax(0, 1fr) repeat(5, auto);
+    }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .website { grid-column: 1 / 3; }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .manage:has(.read) { grid-column: 3; }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .manage:has(.bookmark) { grid-column: 4; }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .labels { grid-column: 5; }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .share { grid-column: 6; }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .link { grid-column: 7; }
+    #stream.normal > .flux > .flux_header > .thumbnail:has(img) { grid-column: 1; grid-row: 2; padding: 0 .7rem 0 0; }
+    #stream.normal > .flux > .flux_header > .thumbnail:not(:has(img)) { display: none; }
+    #stream.normal > .flux > .flux_header:has(> .thumbnail img) > .titleAuthorSummaryDate { grid-column: 2 / -1; }
+}
+
+/* Reading view */
+.flux_content, #stream.reader .flux .flux_content { background: var(--obs-bg); }
+.content { color: var(--obs-text); line-height: 1.8; min-height: 0; }
+.content_large { max-width: var(--obs-width-large); }
+.content_medium { max-width: var(--obs-width-medium); }
+.content_thin { max-width: var(--obs-width-thin); }
+.content .text { font-size: 1.02rem; }
+.content header h1 { font-size: 1.65rem; line-height: 1.32; letter-spacing: -.025em; }
+.content h1.title > a { color: var(--obs-text); }
+.content header .tags .link-tag, .content footer .tags .link-tag { color: var(--obs-muted); font-size: .84rem; }
+.content .text a { text-decoration: underline; text-underline-offset: .15em; }
+.content pre, .content blockquote { background: var(--obs-surface); color: var(--obs-text); border: 1px solid var(--obs-border); box-shadow: none; }
+.content blockquote { border-inline-start: 2px solid var(--obs-accent); }
+.content code { background: #1e1e1e; color: var(--obs-text); border-color: var(--obs-border); }
+.content pre code { background: transparent; }
+.content hr { background: var(--obs-border); box-shadow: none; }
+.content .text img, .content .text video { max-width: 100%; filter: none; }
+#bigMarkAsRead, #bigMarkAsRead:hover { background-image: none; box-shadow: none; }
+@media (max-width: 840px) {
+    #stream.normal > .flux > .flux_header { padding: .4rem .3rem; }
+    .content header h1 { font-size: 1.35rem; }
+    .content header, .content .text, .content footer { padding-inline: 1rem; }
+    .transition { padding-inline: .75rem; }
+}
+/* Direction-aware selection indicator. */
+[dir="rtl"] #stream.normal > .flux { border-left: 0; border-right: 2px solid transparent; }
+[dir="rtl"] #stream.normal > .flux.current, [dir="rtl"] #stream.normal > .flux.active { border-right-color: var(--obs-accent); }
+
+/* 1.1 — consistent flat controls. Scope layout to the actual stream toolbar,
+   leaving settings dialogs, dropdown positioning and native visibility intact. */
+:root {
+    --obs-control-size: 32px;
+    --obs-control-radius: 5px;
+    --obs-control-hover: #252525;
+    --obs-control-active: #27332b;
+    --obs-control-fg: #c4c4c4;
+    --obs-control-line: #3a3a3a;
+}
+.header > .item.title .logo {
+    filter: grayscale(1) brightness(2.6);
+}
+.header > .item.title a:hover .logo {
+    filter: grayscale(1) brightness(3.2);
+}
+
+/* Appearance is shared by toolbar/menu buttons, but not form submit controls. */
+.header .item.configure .btn,
+.header .item.search .btn,
+.nav_menu .btn,
+.aside_feed .configure-feeds .btn {
+    box-sizing: border-box;
+    min-height: var(--obs-control-size);
+    padding: 0 9px;
+    border: 1px solid transparent;
+    border-radius: var(--obs-control-radius);
+    background: transparent;
+    color: var(--obs-control-fg);
+    box-shadow: none;
+    text-shadow: none;
+    filter: none;
+    line-height: calc(var(--obs-control-size) - 2px);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.header .item.configure .btn,
+.nav_menu #nav_menu_toggle_aside > .btn,
+.nav_menu #nav_menu_actions > .btn,
+.nav_menu #nav_menu_actions > .dropdown > .btn,
+.nav_menu #nav_menu_views > .btn,
+.nav_menu #nav_menu_sort > .dropdown > .btn,
+.nav_menu #nav_menu_actualize > .btn,
+.nav_menu #nav_menu_read > .btn,
+.aside_feed #btn-add {
+    width: var(--obs-control-size);
+    min-width: var(--obs-control-size);
+    height: var(--obs-control-size);
+    padding: 0;
+    text-align: center;
+}
+.header .item.configure .btn:hover,
+.header .item.search .btn:hover,
+.nav_menu .btn:hover,
+.aside_feed .configure-feeds .btn:hover {
+    background: var(--obs-control-hover);
+    color: var(--obs-text);
+}
+.header .item.configure .dropdown-target:target ~ .btn,
+.nav_menu .btn.active,
+.nav_menu .btn[aria-checked="true"],
+.nav_menu .dropdown-target:target ~ .btn {
+    background: var(--obs-control-active);
+    color: var(--obs-accent);
+    border-color: #3d5143;
+    box-shadow: none;
+    filter: none;
+}
+.nav_menu .btn:disabled,
+.nav_menu .btn[aria-disabled="true"],
+.header .btn:disabled {
+    opacity: .48;
+    cursor: default;
+    color: var(--obs-muted);
+    background: transparent;
+}
+.nav_menu .btn:focus-visible,
+.header .btn:focus-visible,
+.aside_feed .configure-feeds .btn:focus-visible {
+    outline: 2px solid var(--obs-accent);
+    outline-offset: 2px;
+}
+
+/* The search field is type=text in FreshRSS, not type=search.
+   Keep the input and search button visually connected. */
+.header .item.search .stick {
+    display: inline-flex;
+    align-items: center;
+    width: min(440px, 100%);
+    border: 1px solid #333;
+    border-radius: var(--obs-control-radius);
+    background: var(--obs-surface);
+    box-sizing: border-box;
+}
+.header .item.search .stick:focus-within { border-color: var(--obs-accent); }
+.header .item.search .stick input#search {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 auto;
+    height: var(--obs-control-size);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.header .item.search .stick .btn {
+    flex: 0 0 var(--obs-control-size);
+    height: var(--obs-control-size);
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.aside_feed .configure-feeds {
+    display: inline-flex;
+    align-items: center;
+    max-width: calc(100% - 16px);
+    gap: 2px;
+}
+.aside_feed .configure-feeds #btn-subscription {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: .82rem;
+}
+.aside_feed .configure-feeds #btn-add { flex-shrink: 0; }
+
+/* Remove old asymmetric button margins and split-button borders. */
+.nav_menu .group .btn,
+.nav_menu .btn { margin: 0; }
+.nav_menu .group { margin: 0 3px; }
+.nav_menu .group > .btn,
+.nav_menu .group > .dropdown > .btn,
+.nav_menu .stick .mark-read-menu .btn,
+.nav_menu .stick .mark-read-menu .dropdown-toggle.btn {
+    border: 1px solid transparent;
+    border-radius: var(--obs-control-radius);
+}
+.nav_menu .group > .btn.active,
+.nav_menu .group > .btn[aria-checked="true"],
+.nav_menu .group > .dropdown > .dropdown-target:target ~ .btn,
+.nav_menu .stick .mark-read-menu .dropdown-target:target ~ .btn {
+    border-color: #3d5143;
+}
+.nav_menu .stick .mark-read-menu .read_all.btn {
+    background: #1b1b1b;
+    border-color: var(--obs-control-line);
+    color: var(--obs-control-fg);
+}
+.nav_menu .stick .mark-read-menu .read_all.btn:hover:not(:disabled) {
+    background: var(--obs-control-hover);
+    color: var(--obs-text);
+}
+.nav_menu .stick .mark-read-menu .read_all.btn:disabled { opacity: .48; }
+.nav_menu .mark-read-menu { gap: 3px; align-items: center; }
+@media (min-width: 841px) {
+    .nav_menu:has(> #nav_menu_actions) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 6px 12px;
+        box-sizing: border-box;
+        text-align: start;
+    }
+    .nav_menu:has(> #nav_menu_actions) > #nav_menu_toggle_aside {
+        position: static;
+    }
+    .nav_menu:has(> #nav_menu_actions) > .group {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        margin: 0;
+    }
+    .nav_menu:has(> #nav_menu_actions) > #nav_menu_views {
+        margin-inline-start: auto;
+    }
+}
+@media (max-width: 840px) {
+    :root { --obs-control-size: 34px; }
+    .nav_menu .group { margin: 2px; }
+}
+
+/* Native per-article actions: same target size, alignment and hover feedback.
+   The dropdown container remains intact so its menu can open outside the row. */
+#stream .flux .flux_header > .manage > .item-element,
+#stream .flux .flux_header > .link > .item-element,
+#stream .flux .flux_header > .labels .dropdown-toggle,
+#stream .flux .flux_header > .share .dropdown-toggle {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    line-height: 1;
+    border: 0;
+    border-radius: var(--obs-control-radius);
+    color: var(--obs-control-fg);
+    background: transparent;
+    text-decoration: none;
+}
+#stream .flux .flux_header > .manage > .item-element:hover,
+#stream .flux .flux_header > .link > .item-element:hover,
+#stream .flux .flux_header > .labels .dropdown-toggle:hover,
+#stream .flux .flux_header > .share .dropdown-toggle:hover,
+#stream .flux .flux_header .dropdown-target:target ~ .dropdown-toggle {
+    background: var(--obs-control-hover);
+    color: var(--obs-text);
+}
+#stream .flux .flux_header > .manage,
+#stream .flux .flux_header > .link,
+#stream .flux .flux_header > .labels,
+#stream .flux .flux_header > .share { min-width: 28px; text-align: center; }
+
+/* Theme-owned SVGs already have the desired contrast and state colors.
+   Suppress the inherited Dark/Origine filters for these assets only. */
+body img.icon[src*="/themes/obsidian/icons/"],
+body a:hover img.icon[src*="/themes/obsidian/icons/"],
+body #toggle-search.active > img.icon[src*="/themes/obsidian/icons/"],
+body button:hover img.icon[src*="/themes/obsidian/icons/"],
+body .btn.active img.icon[src*="/themes/obsidian/icons/"],
+body #stream .flux.favorite .bookmark img.icon[src*="/themes/obsidian/icons/"] {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: none;
+    vertical-align: middle;
+}
+body .nav_menu img.icon[src*="/themes/obsidian/icons/"] { width: 18px; height: 18px; }
+
+/* 1.2 — center the normal stream and reuse the configured article width.
+   FreshRSS emits content_thin/medium/large even for a collapsed article.
+   The stream remains one document-scrolling surface; no nested scroll area. */
+html.controller_index body.normal #global {
+    --obs-stream-width: var(--obs-width-medium);
+}
+html.controller_index body.normal #global:has(> #stream.normal > .flux > .flux_content > .content_thin) {
+    --obs-stream-width: var(--obs-width-thin);
+}
+html.controller_index body.normal #global:has(> #stream.normal > .flux > .flux_content > .content_medium) {
+    --obs-stream-width: var(--obs-width-medium);
+}
+html.controller_index body.normal #global:has(> #stream.normal > .flux > .flux_content > .content_large) {
+    --obs-stream-width: var(--obs-width-large);
+}
+html.controller_index body.normal #stream.normal > .transition {
+    position: relative; /* The native .name uses absolute positioning. */
+}
+@media screen and (min-width: 841px) {
+    /* Only take over the layout where FreshRSS renders the expected
+       sibling sidebar, toolbar and stream. Other views keep their layout. */
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) {
+        display: grid;
+        grid-template-columns: 0 minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        height: auto;
+        min-height: calc(100vh - (2.5rem + 2 * var(--frss-padding-top-bottom) + 1px));
+        align-content: start;
+        align-items: start;
+        box-sizing: border-box;
+    }
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu):has(> .aside_feed:not(.is-hidden)) {
+        grid-template-columns: calc(var(--width-aside) + 1px) minmax(0, 1fr);
+    }
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) > .aside_feed {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        align-self: stretch;
+        min-width: 0;
+        box-sizing: border-box;
+        width: 100%;
+    }
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) > .aside_feed:not(.is-hidden) {
+        display: block;
+    }
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) > .nav_menu {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: var(--obs-stream-width);
+        justify-self: center;
+        margin-inline: auto;
+        padding-inline: 8px;
+    }
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) > #stream.normal {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+        width: 100%;
+        max-width: var(--obs-stream-width);
+        box-sizing: border-box;
+        justify-self: center;
+        margin-inline: auto;
+    }
+    /* Leave a small gutter on either side when the available width is
+       smaller than the selected content width. Sidebar stays flush left. */
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) > :is(.nav_menu, #stream.normal) {
+        width: calc(100% - 24px);
+    }
+    html.controller_index body.normal #global:has(> #stream.normal):has(> .nav_menu) > #first_load {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        justify-self: center;
+        margin: 130px 0 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+    /* Keep document scroll and fixed overlays exactly as FreshRSS expects.
+       Hidden sidebar, templates, slider and overlay do not reserve columns. */
+}
