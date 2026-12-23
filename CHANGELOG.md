@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Tighter spacing around the big mark-as-read button and stream footer.
+
 ## 1.2.0
 
 - Desktop Normal view uses CSS Grid for the sidebar, toolbar and article list.
